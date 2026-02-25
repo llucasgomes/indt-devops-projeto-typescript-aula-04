@@ -1,9 +1,9 @@
 /.env
 /node_modules
 /logs
-/Dockerfile
+# /Dockerfile
 /dist
-/docker-compose.yaml
+# /docker-compose.yaml
 # /.dockerignore
 /.github
 .bun/

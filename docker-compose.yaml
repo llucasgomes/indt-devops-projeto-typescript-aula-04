@@ -1,0 +1,41 @@
+#docker-compose.yaml
+name: reservaiot
+
+services:
+
+  api:
+    build: .
+    container_name: reservaiot-api # nome fixo do container
+    restart: unless-stopped # reinicia sozinho se cair ou o servidor reiniciar
+
+    ports:
+      - "6060:6060" # "computador:container"
+
+    env_file:
+      - .env # passa todas as variáveis do .env para dentro do container
+
+    depends_on:
+      - postgres # o nome aqui precisa ser igual ao nome do serviço do banco
+
+  postgres:
+    image: bitnami/postgresql # baixa essa imagem pronta do Docker Hub
+    container_name: reservaiot-postgres # convenção: projeto-serviço
+    restart: unless-stopped # reinicia sozinho se cair ou o servidor reiniciar
+    ports:
+      - "5432:5432" # "computador:container"
+
+    env_file:
+      - .env # passa todas as variáveis do .env para dentro do container
+
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_DB: ${DB_NAME}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # "postgres_data" é o nome do volume (você escolhe)
+      # "/var/lib/postgresql/data" é onde o Postgres guarda os dados dentro do container
+
+volumes:
+  postgres_data: # declara que esse volume existe — o Docker vai gerenciar ele
