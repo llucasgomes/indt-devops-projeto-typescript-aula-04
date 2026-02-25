@@ -1,18 +1,17 @@
-import "reflect-metadata"
-import express from "express";
 import cors from "cors";
+import express from "express";
 import morgan from "morgan";
-import dotenv from "dotenv";
+import "reflect-metadata";
 
-import { appDataSource } from "./database/appDataSource.js";
-import helmet from "helmet";
-import rateLimit from "express-rate-limit";
 import compression from "compression";
+import rateLimit from "express-rate-limit";
+import helmet from "helmet";
+import { appDataSource } from "./database/appDataSource.js";
 
 import errorHandler from "./middleware/errorHandler.js";
 import indexRouter from "./routes/index.routes.js";
 
-dotenv.config();
+
 
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:4200';
 const app = express();
@@ -32,10 +31,10 @@ app.use(helmet({
 }));
 
 app.use(cors({
-  origin: 'http://localhost:4200',
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+    origin: 'http://localhost:4200',
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
 

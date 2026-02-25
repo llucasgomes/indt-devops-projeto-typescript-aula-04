@@ -1,7 +1,7 @@
-import dotenv from "dotenv";
+
 import type { SignOptions } from "jsonwebtoken";
 
-dotenv.config();
+
 
 interface JwtConfig {
   access: {
@@ -16,9 +16,11 @@ interface JwtConfig {
 
 function getEnvOrThrow(name: string): string {
   const value = process.env[name];
-  if (!value) {
+
+  if (value === undefined) {
     throw new Error(`Variável de ambiente ${name} não definida`);
   }
+
   return value;
 }
 

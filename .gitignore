@@ -4,5 +4,8 @@
 /Dockerfile
 /dist
 /docker-compose.yaml
-/.dockerignore
+# /.dockerignore
 /.github
+.bun/
+bun.lockb
+bun.lock
